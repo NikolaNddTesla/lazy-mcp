@@ -1,10 +1,17 @@
 # lazy-mcp
 
-**用一个入口管理多个 MCP 服务，等用到时再启动。** 客户端只需加载两个工具。用 `lazy_find` 找服务、查参数，用 `lazy_call` 调用选中的工具。
+**lazy-mcp 是一个 MCP 网关，按需启动本地程序、连接远程服务。** 客户端通过一个入口接入多个服务。助手用 `lazy_find` 查找工具和查看参数，用 `lazy_call` 执行调用。
 
 [English quick start](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/README.en.md) · [接入自己的服务](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/guide.md) · [配置参考](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/configuration.md) · [常见问题](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/troubleshooting.md)
 
-例如，你配置了文档搜索、浏览器和数据库。打开客户端时，三个服务都可以保持关闭。让助手查看文档服务有哪些工具时，lazy-mcp 优先读取本地索引，必要时只连接文档服务。浏览器和数据库仍然保持关闭。
+## 为什么使用 lazy-mcp
+
+- **减少启动等待。** 部分 MCP 服务在初始化时需要加载本地依赖、验证凭据或连接远程系统。客户端启动时只需连接网关。即使某个服务暂时不可用，也能先使用其他服务，无需等待它连接超时。
+- **减少工具定义占用的上下文。** 对于会将工具说明和参数定义预先加入模型提示词的客户端，网关只提供两个固定工具。搜索命中多个工具时先返回摘要，定位到单个工具时再提供[完整定义](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/guide.md#如何减少工具说明占用的上下文)。
+- **释放空闲资源。** 网关在同一会话内复用连接，默认空闲 5 分钟后关闭。可按服务调整[空闲超时](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/configuration.md#超时和缓存)。
+- **管理工具的可用范围。** 用 `notes/search` 和 `tickets/search` 区分同名工具，还可以为每个服务设置[允许和拒绝列表](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/configuration.md#限制可用工具)，只开放需要的工具。
+
+例如，笔记服务在本机运行，工单系统需要连接公司内网。即使 VPN 尚未连接，你也可以直接搜索本地笔记。网关只在需要获取工单工具清单或执行工单操作时才会[连接工单服务](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/guide.md#什么时候会连接下游服务)。
 
 客户端需支持 **stdio MCP**。下游可以使用 stdio、Streamable HTTP 或 SSE。网关只代理工具，依赖独立资源、提示词或交互式授权的服务请先看[适用范围](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/configuration.md#运行边界)。
 
@@ -77,6 +84,8 @@ PowerShell 如果提示禁止运行脚本，可把命令名换成 `npm.cmd`、`n
 ## 换成自己的服务
 
 **客户端配置**决定如何启动 lazy-mcp。**网关配置**决定可用的下游服务，文件路径由 `lazy-mcp init` 打印。把已有服务的 `command` 和 `args`，或远程服务的 `url`，放进网关 `config.json` 的 `mcpServers`。请保留客户端里的网关入口，避免把网关添加为自己的下游。
+
+通过 `lazy_call` 验证迁移成功后，建议在客户端禁用该服务的原直连条目，避免重复启动和重复加载工具定义。
 
 [按步骤接入第一个真实服务](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/guide.md) · [查看配置样例与权限设置](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/configuration.md) · [处理冷启动、路径和连接问题](https://github.com/NikolaNddTesla/lazy-mcp/blob/main/docs/troubleshooting.md)
 

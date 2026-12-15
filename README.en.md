@@ -2,7 +2,16 @@
 
 [简体中文](README.md) · [npm](https://www.npmjs.com/package/@nl4ever/lazy-mcp) · [Windows x64 ZIP](https://github.com/NikolaNddTesla/lazy-mcp/releases/download/v0.1.0/lazy-mcp-0.1.0-windows-amd64.zip)
 
-Connect several MCP servers to a single stdio client entry. Your client sees two tools, `lazy_find` for discovery and `lazy_call` for execution. Opening a client or searching by keyword leaves unused servers alone. Selecting a server loads its tool catalog from the local index or connects to just that server.
+**lazy-mcp is an MCP gateway that starts local programs and connects to remote servers on demand.** Configure one entry in your client. Your assistant uses `lazy_find` to discover tools and inspect their inputs, then `lazy_call` to run a tool.
+
+## Why use lazy-mcp?
+
+- **Avoid startup delays.** Some servers load local dependencies, verify credentials, or contact remote systems during initialization. Your client can connect to the gateway without waiting for every server to start or an unused endpoint to time out.
+- **Use less context for tool definitions.** Clients that preload tool descriptions and input schemas only need two definitions from the gateway. Searches with multiple matching tools return summaries. A single match includes the full tool definition.
+- **Release idle resources.** The gateway reuses connections within a session and closes them after five minutes of inactivity by default. You can set `idleTimeout` per server.
+- **Control which tools are available.** Qualified names such as `notes/search` and `tickets/search` distinguish tools with the same name. Use `allow` and `deny` to limit access on each server.
+
+For example, you can search local notes while disconnected from the company VPN. The gateway contacts the internal ticket server only to fetch its tool list or run one of its tools.
 
 The client must support MCP over stdio. Downstream servers can use stdio, Streamable HTTP, or SSE. This gateway handles tools. Standalone resources, prompts, sampling, and interactive authorization flows are outside its scope.
 
@@ -75,6 +84,8 @@ For example, replace the path below with the entry point of an existing Node.js 
 
 Run `lazy-mcp check`, then `lazy-mcp find --server notes`. The second command can execute the configured program. A remote server uses `url` in place of `command` and `args`. Streamable HTTP is the default for URLs. Legacy SSE requires `"type": "sse"`. Use `${NAME}` in `env` or `headers` values to reference credentials from the gateway process.
 
+Once you have verified a migrated server through `lazy_call`, disable its original direct entry in the client to avoid duplicate connections and tool definitions.
+
 ## Tool reference
 
 | Goal | Tool | Input |
@@ -85,6 +96,8 @@ Run `lazy-mcp check`, then `lazy-mcp find --server notes`. The second command ca
 | Inspect the full input schema | `lazy_find` | `{"query":"demo/add"}` |
 | Invoke a tool | `lazy_call` | `{"id":"demo/add","arguments":{"a":17,"b":25}}` |
 | Refresh a catalog | `lazy_find` | `{"server":"demo","refresh":true}` |
+
+Listing services and searching by keyword use only local data. Selecting a server or a full tool ID uses a valid index when available. The first lookup may take longer if the gateway needs to connect. `lazy_call` still needs a live connection and forwards the tool result, so long responses can still take up context.
 
 If you see `unindexed`, select a server by name to discover its tools. Running `lazy-mcp index demo` explicitly fetches a tool list without calling a business tool. After a timeout or lost connection, check the outcome before repeating a write.
 
