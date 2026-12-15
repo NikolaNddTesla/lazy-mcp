@@ -1,0 +1,19 @@
+{
+  "name": "@nl4ever/lazy-mcp",
+  "description": "On-demand Go MCP gateway with lazy_find and lazy_call for stdio, Streamable HTTP and SSE servers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NikolaNddTesla/lazy-mcp.git"
+  },
+  "homepage": "https://github.com/NikolaNddTesla/lazy-mcp#readme",
+  "bugs": "https://github.com/NikolaNddTesla/lazy-mcp/issues",
+  "keywords": ["mcp", "mcp-server", "mcp-gateway", "lazy-loading", "stdio", "model-context-protocol"],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "bin": { "lazy-mcp": "cli.cjs" },
+  "engines": { "node": ">=18" },
+  "os": ["win32", "darwin", "linux"],
+  "cpu": ["x64", "arm64"]
+}

@@ -2,7 +2,27 @@
 
 一个按需启动下游服务的 MCP 入口。客户端只看到 `lazy_find` 和 `lazy_call`。普通搜索使用本地索引，指定服务时才建立连接。可用于多个 stdio、Streamable HTTP 和 SSE 服务。上游客户端只需支持标准 stdio MCP。
 
-基于 [MCP 官方 Go SDK](https://github.com/modelcontextprotocol/go-sdk/tree/v1.9.1) 构建。运行网关本身无需安装 Go、Node.js 或 Python。下游程序仍需要各自的运行环境。
+基于 [MCP 官方 Go SDK](https://github.com/modelcontextprotocol/go-sdk/tree/v1.9.1) 构建。独立可执行文件无需安装 Go、Node.js 或 Python。下游程序仍需要各自的运行环境。
+
+## 通过 npm 安装
+
+**请使用 [`@nl4ever/lazy-mcp`](https://www.npmjs.com/package/@nl4ever/lazy-mcp)，保留 `@nl4ever/` 前缀。** npm 上不带前缀的 `lazy-mcp` 属于另一个项目。两个项目的命令同名，如果已安装其他版本，请先检查 PATH 中的 `lazy-mcp` 指向哪个程序，避免覆盖已有命令。
+
+npm 版需要 Node.js 18 或更高版本，内置 Windows、Linux、macOS 各自的 x64 和 ARM64 程序。安装时无需 Go、Python 或安装脚本。版本号直接取自本项目的 Go 源码。
+
+```sh
+npm install -g @nl4ever/lazy-mcp@0.1.0
+lazy-mcp --version
+lazy-mcp init
+lazy-mcp check
+lazy-mcp find --server demo
+echo '{"a":17,"b":25}' | lazy-mcp call demo/add -
+lazy-mcp client
+```
+
+以上示例适用于 PowerShell、Bash 和 zsh。`init` 在用户配置目录创建演示文件并输出路径，已有文件会保留。加法示例应返回 `"sum": 42`。将 `lazy-mcp client` 生成的 JSON 合并到客户端配置。Codex 用户运行 `lazy-mcp client --format codex` 获取 TOML。
+
+只查看版本可运行 `npx -y @nl4ever/lazy-mcp@0.1.0 --version`。`init` 和 `client` 会记录安装目录中原生程序的绝对路径，长期使用建议全局安装，避免依赖 npx 缓存。Windows PowerShell 如限制运行脚本，请使用 `npm.cmd`、`npx.cmd` 和 `lazy-mcp.cmd`。卸载前先移除客户端中的网关条目，再执行 `npm uninstall -g @nl4ever/lazy-mcp`，本地配置由用户自行保留或清理。
 
 ## Windows 快速体验
 
@@ -20,7 +40,7 @@
 
 ## 接入客户端
 
-把 `client` 输出的 `lazy-mcp` 项合并到客户端的 `mcpServers`。Codex 使用 `.\lazy-mcp.exe client --format codex --config .\config.json` 输出 TOML。已有其他服务时保留它们。不要把网关本身作为自己的下游。
+把 `client` 输出的 `lazy-mcp` 项合并到客户端的 `mcpServers`。使用 `lazy-mcp client --format codex` 输出 TOML。Windows 便携版请改用 `.\lazy-mcp.exe client --format codex --config .\config.json`。已有其他服务时保留它们。不要把网关本身作为自己的下游。
 
 不传 `--config` 时，先读 `LAZY_MCP_CONFIG`，再用系统的用户配置目录。Windows 默认为 `%APPDATA%\lazy-mcp\config.json`。命令行参数放在子命令之后、服务名或查询词之前。
 
@@ -96,3 +116,15 @@ go test -run '^$' -bench . -benchmem ./...
 ```
 
 竞态测试需要支持 cgo 的编译器。测试自带临时 stdio 服务和本机 HTTP、SSE 端点。可选的 `scripts/interop.mjs` 接受已安装 TypeScript MCP SDK 的 Node 服务入口和一个无参数、无副作用的工具名，分别执行直连和代理调用，核对实际内容与重启后的索引复用。
+
+### 构建 npm 分发包
+
+维护者需要 Go、Python 3.10+ 和 Node.js/npm。在项目根目录运行以下命令。
+
+```sh
+python scripts/package-npm.py
+python scripts/check-npm.py bin/nl4ever-lazy-mcp-0.1.0.tgz
+npm publish --dry-run ./bin/nl4ever-lazy-mcp-0.1.0.tgz --access public
+```
+
+构建脚本从 `config.go` 读取版本，交叉编译六个程序，将启动器、清单、README 和第三方许可一起打入 TGZ。检查脚本核对文件清单、平台和执行权限，在隔离目录离线安装并验证配置、索引与演示调用。发布时使用已验证的 TGZ 路径。
