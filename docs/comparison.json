@@ -1,0 +1,169 @@
+{
+  "rounds": 24,
+  "calls_per_round": 25,
+  "python": "3.14.7",
+  "programs": {
+    "lazy": {
+      "visible": 2,
+      "tools_bytes": 890,
+      "instructions_bytes": 138,
+      "start_ms": {
+        "median": 24.6747,
+        "p95": 26.2857
+      },
+      "gateway_idle_rss_mib": {
+        "median": 10.5742,
+        "p95": 10.7891
+      },
+      "inventory_result_bytes": 636,
+      "inventory_text_bytes": 268,
+      "cold_search_starts": 0,
+      "scoped_ms": {
+        "median": 24.9944,
+        "p95": 26.5338
+      },
+      "scoped_result_bytes": 588,
+      "scoped_text_bytes": 246,
+      "scoped_starts": 1,
+      "scoped_list_requests": 1,
+      "call_result_bytes": 83,
+      "warm_call_ms": {
+        "median": 0.1221,
+        "p95": 0.2131
+      },
+      "top5_result_bytes": 1556,
+      "top5_text_bytes": 712,
+      "gateway_warm_rss_mib": {
+        "median": 12.9297,
+        "p95": 13.0898
+      },
+      "warm_search_ms": {
+        "median": 0.1066,
+        "p95": 0.414
+      },
+      "reopen_ms": {
+        "median": 24.4326,
+        "p95": 25.2342
+      },
+      "reopen_search_ms": {
+        "median": 0.5534,
+        "p95": 0.7541
+      },
+      "cached_search_starts": 0,
+      "auto_reload_on_next_request": true,
+      "marker_count_after_disconnect": 1,
+      "idle_eof_observed": true,
+      "starts_after_idle_reuse": 2,
+      "sha256": "c91ffb8875e9a72e2bb2f269137adfb2f5e4184f9eb490165e232457e771ea58",
+      "binary_bytes": 9646080
+    },
+    "current_debug": {
+      "visible": 10,
+      "tools_bytes": 5212,
+      "instructions_bytes": 877,
+      "start_ms": {
+        "median": 17.2844,
+        "p95": 19.4477
+      },
+      "gateway_idle_rss_mib": {
+        "median": 15.4473,
+        "p95": 15.4727
+      },
+      "inventory_result_bytes": 318,
+      "inventory_text_bytes": 217,
+      "cold_search_starts": 0,
+      "scoped_ms": {
+        "median": 28.1363,
+        "p95": 31.4447
+      },
+      "scoped_result_bytes": 526,
+      "scoped_text_bytes": 417,
+      "scoped_starts": 1,
+      "scoped_list_requests": 2,
+      "call_result_bytes": 83,
+      "warm_call_ms": {
+        "median": 0.9767,
+        "p95": 1.4682
+      },
+      "top5_result_bytes": 1050,
+      "top5_text_bytes": 880,
+      "gateway_warm_rss_mib": {
+        "median": 17.2598,
+        "p95": 17.4258
+      },
+      "warm_search_ms": {
+        "median": 0.7253,
+        "p95": 0.9617
+      },
+      "reopen_ms": {
+        "median": 17.3212,
+        "p95": 19.2892
+      },
+      "reopen_search_ms": {
+        "median": 0.9296,
+        "p95": 1.1368
+      },
+      "cached_search_starts": 0,
+      "auto_reload_on_next_request": false,
+      "marker_count_after_disconnect": 2,
+      "idle_eof_observed": false,
+      "starts_after_idle_reuse": 1,
+      "sha256": "d410d39e8e39cadfc46740f20b699e49ac5322b3b7ec0ed5175ec60a4307a81c",
+      "binary_bytes": 22819840
+    },
+    "reference_release": {
+      "visible": 10,
+      "tools_bytes": 5212,
+      "instructions_bytes": 877,
+      "start_ms": {
+        "median": 15.916,
+        "p95": 18.7224
+      },
+      "gateway_idle_rss_mib": {
+        "median": 8.4219,
+        "p95": 8.457
+      },
+      "inventory_result_bytes": 318,
+      "inventory_text_bytes": 217,
+      "cold_search_starts": 0,
+      "scoped_ms": {
+        "median": 25.4928,
+        "p95": 27.5176
+      },
+      "scoped_result_bytes": 526,
+      "scoped_text_bytes": 417,
+      "scoped_starts": 1,
+      "scoped_list_requests": 2,
+      "call_result_bytes": 83,
+      "warm_call_ms": {
+        "median": 0.66,
+        "p95": 0.9739
+      },
+      "top5_result_bytes": 1050,
+      "top5_text_bytes": 880,
+      "gateway_warm_rss_mib": {
+        "median": 10.502,
+        "p95": 10.5625
+      },
+      "warm_search_ms": {
+        "median": 0.4379,
+        "p95": 0.683
+      },
+      "reopen_ms": {
+        "median": 15.6876,
+        "p95": 17.2286
+      },
+      "reopen_search_ms": {
+        "median": 0.6508,
+        "p95": 0.908
+      },
+      "cached_search_starts": 0,
+      "auto_reload_on_next_request": false,
+      "marker_count_after_disconnect": 2,
+      "idle_eof_observed": false,
+      "starts_after_idle_reuse": 1,
+      "sha256": "a8df3ba1d2ec943d267c1ceab9af344dbcf60ef9592b40903ae4b7b2bf0932b7",
+      "binary_bytes": 18762240
+    }
+  }
+}
