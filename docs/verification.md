@@ -24,3 +24,13 @@
 - 另用 TypeScript MCP SDK 连接 Windows 下的 npm 启动器和 `client` 生成的原生入口。首次查询为冷启动状态，第二次连接能复用索引，两次均只暴露两个工具。
 - Windows ARM64、Linux ARM64、macOS x64 和 macOS ARM64 做了交叉编译、可执行文件格式和架构检查，未在对应系统实机运行。
 - 发布包仅含清单、README、启动器、第三方许可和六个原生可执行文件。可用 `python scripts/check-npm.py bin/nl4ever-lazy-mcp-0.1.0.tgz` 复验本机安装和 MCP 通信。
+
+## 公开下载与文档复验
+
+2026-12-16（上海）复验了 [npm v0.1.0](https://www.npmjs.com/package/@nl4ever/lazy-mcp/v/0.1.0) 和 [GitHub v0.1.0](https://github.com/NikolaNddTesla/lazy-mcp/releases/tag/v0.1.0)。两种分发方式的 Go 源码版本相同，包含的文件和压缩格式有所不同。
+
+- npm 的 `latest` 指向 `0.1.0`。匿名下载 TGZ 后与本地验收包逐字节一致，大小为 20,255,629 字节，SHA-512 与 npm 的 `dist.integrity` 一致。在 Windows x64 使用空缓存从公开源安装，分别通过启动器和生成的原生入口连接 TypeScript MCP SDK，演示加法均返回 42。
+- 从 GitHub 下载原 Windows x64 ZIP 和校验文件，SHA-256 为 `b8048e1d77ed3a51294b8572a27bc9bce0c0dd8b3c339e3cb255a6fd7291434b`。含中文和空格的路径、重复运行 `setup.cmd`、客户端输出和真实 stdio 调用均通过。
+- [真实下游示例](guide.md)使用公开的 `ego-browser-mcp@2.3.0`，仅允许 `ego_help`。工具列表只返回这一项，帮助调用成功，查询列表以外的工具得到 `DENIED`。
+- [源码测试](development.md#本机直接测试)在 Windows x64 上完成编译和重复启动。使用独立缓存，通过生成的本地客户端配置完成加法和中文回显，下游启动一次。Linux x64 使用交叉编译产物在 Ubuntu（WSL）中运行 Bash 示例，冷启动与索引复用均通过。
+- 解析中文和英文指南的 JSON 样例，用 `check` 校验本地、Streamable HTTP 和 SSE 模板。示例域名仅作占位，验证没有访问这些地址。复测了分页、精确查询、索引、允许和拒绝列表、PowerShell 与 cmd.exe 管道传参。
