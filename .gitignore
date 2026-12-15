@@ -1,0 +1,9 @@
+/bin/
+/config.json
+/cache/
+*.test
+*.exe
+*.out
+.env
+.vscode/
+.idea/
